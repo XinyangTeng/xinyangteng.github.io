@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="滕昕洋的个人作品集：脑机接口、AI 应用、科研软件与项目经历。">
+  <title>滕昕洋 · 个人作品集</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="#about">滕昕洋 <span>Xinyang Teng</span></a>
+    <nav aria-label="主导航"><a href="#projects">作品</a><a href="#experience">经历</a><a href="#education">教育</a></nav>
+  </header>
+  <main class="shell">
+    <section class="hero" id="about">
+      <div>
+        <p class="eyebrow">南京 · 南京农业大学</p>
+        <h1>滕昕洋</h1>
+        <p class="intro">我做 AI 应用和科研软件，参与脑电解码、皮肤分析和生信工具开发。我的工作从模型验证、推理服务延伸到页面联调和用户反馈。</p>
+        <div class="actions"><a class="button" href="#projects">查看作品</a><a class="text-link" href="https://github.com/XinyangTeng">GitHub ↗</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 460 270" focusable="false">
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8e8df"/></pattern></defs>
+          <rect width="460" height="270" fill="url(#grid)"/>
+          <path d="M0 151H48L71 140L92 160L121 150L145 150L169 108L191 202L222 58L251 181L276 126L298 153H460" fill="none" stroke="#17634c" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="222" cy="58" r="6" fill="#eab45a"/><circle cx="276" cy="126" r="5" fill="#17634c"/>
+        </svg>
+      </div>
+    </section>
+    <section id="projects">
+      <h2>项目作品</h2>
+      <div class="projects">
+        <article class="card featured">
+          <p class="eyebrow">脑机接口 · 团队项目</p>
+          <h3>MindSoul / 脑云矩阵</h3>
+          <p>脑电文字解码、图像重建及遥控器意图识别。</p>
+          <h4>我负责的部分</h4>
+          <ul><li>用 ZuCo 样本验证 GLIM 文本解码推理，参与接口和网页端联调。</li><li>用 THINGS-EEG2 训练 ATMS 脑电编码器，接入扩散生成流程，封装图像推理接口并联调结果展示。</li><li>参与遥控器场景的意图识别开发。</li></ul>
+          <a class="text-link" href="https://mindsoul.cn/">访问 MindSoul 官网 ↗</a>
+        </article>
+        <article class="card featured">
+          <p class="eyebrow">AI 皮肤分析 · 团队项目</p>
+          <h3>EvoSkin</h3>
+          <p>围绕皮肤状态分析、日常护理记录与建议的应用。</p>
+          <h4>我负责的部分</h4>
+          <ul><li>参与面部分区分析及区域指标的前后端接入，处理新旧报告的数据兼容。</li><li>参与报告和护理记录驱动的建议展示，并排查部署后的接口问题。</li></ul>
+          <p class="muted">项目链接待更新</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">科研软件 · 个人项目</p>
+          <h3>BioAgent</h3>
+          <p>用自然语言发起生信分析，确认分析计划后执行并生成报告。</p>
+          <h4>我负责的部分</h4>
+          <p>负责产品流程、工具封装与 Web 原型，把分析计划、用户确认、固定分析方法调用和结果校验串联起来。</p>
+          <a class="text-link" href="https://github.com/XinyangTeng/amplicon-analysis-agent">查看项目仓库 ↗</a>
+        </article>
+        <article class="card">
+          <p class="eyebrow">开源科研工具 · 协作项目</p>
+          <h3>EasyStat / EasyMultiOmics</h3>
+          <h4>我负责的部分</h4>
+          <p>在既有 EasyStat 工具上扩展统计方法、优化输出并处理使用反馈。协作开发 EasyMultiOmics 的安装与输出流程，参与教程发布和用户支持。</p>
+          <a class="text-link" href="https://github.com/taowenmicro/EasyMultiOmics">查看 EasyMultiOmics 仓库 ↗</a>
+        </article>
+      </div>
+    </section>
+    <section id="experience">
+      <h2>实习与项目经历</h2>
+      <div class="rows">
+        <article><div><h3>灵犀云医学科技</h3><p class="muted">算法工程师实习生 · 2026.06–2026.08</p></div><p>参与脑电癫痫检测和情绪识别模块，完成数据预处理、模型评估、推理接口封装与 Web Demo 联调。</p></article>
+        <article><div><h3>脑云矩阵团队</h3><p class="muted">脑机接口算法开发</p></div><p>参与文字解码、图像重建与遥控器意图识别。<br><a class="text-link" href="#projects">查看作品与个人贡献 ↑</a></p></article>
+        <article><div><h3>落液生根</h3><p class="muted">产业命题项目 · 团队负责人</p></div><p>组织企业现场调研，协调团队、企业和校内资源，统筹商业计划书及路演材料，推动签署校企合作框架协议。项目获产业命题赛道国家级银奖、江苏省一等奖。</p></article>
+      </div>
+    </section>
+    <section id="education">
+      <h2>教育背景</h2>
+      <div class="rows">
+        <article><div><h3>南京农业大学</h3><p class="muted">研究生 · 2025.09 入学</p></div><p>农业资源与环境，方向为 AI for Science 与科研软件开发。</p></article>
+        <article><div><h3>南京农业大学</h3><p class="muted">农学学士 · 2021–2025</p></div><p>金善宝植物科学实验班，专业排名 13/131，CET-6。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>滕昕洋 · 个人作品集</span><a href="https://github.com/XinyangTeng">GitHub ↗</a></footer>
+</body>
+</html>
