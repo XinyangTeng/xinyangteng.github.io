@@ -6,81 +6,117 @@
   <meta name="description" content="滕昕洋的个人作品集：脑机接口、AI 应用、科研软件与项目经历。">
   <title>滕昕洋 · 个人作品集</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./gallery.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#about">跳到正文</a>
   <header class="shell top">
     <a class="brand" href="#about">滕昕洋 <span>Xinyang Teng</span></a>
-    <nav aria-label="主导航"><a href="#projects">作品</a><a href="#experience">经历</a><a href="#education">教育</a></nav>
+    <nav aria-label="主导航"><a href="#projects">作品</a><a href="#publications">论文</a><a href="#experience">经历</a><a href="#education">教育</a></nav>
   </header>
   <main class="shell">
     <section class="hero" id="about">
       <div>
-        <p class="eyebrow">南京 · 南京农业大学</p>
-        <h1>滕昕洋</h1>
-        <p class="intro">我做 AI 应用和科研软件，参与脑电解码、皮肤分析和生信工具开发。我的工作从模型验证、推理服务延伸到页面联调和用户反馈。</p>
-        <div class="actions"><a class="button" href="#projects">查看作品</a><a class="text-link" href="https://github.com/XinyangTeng">GitHub ↗</a></div>
+        <p class="hero-affiliation">南京农业大学直博在读 · 科研软件与 AI 应用</p>
+        <h1>欢迎来到我的世界！</h1>
+        <p class="hero-english" lang="en">Welcome to my world</p>
+        <div class="cover-note">
+          <p class="motto">把琐碎留给工具，把时间还给探索。</p>
+          <p class="intro">跨过学科的边界，把每一点发现变成一点改变。</p>
+          <p class="hero-signature">滕昕洋 <span lang="en">Xinyang Teng</span></p>
+        </div>
+        <div class="actions"><a class="button" href="#projects">浏览作品 <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/XinyangTeng">GitHub</a></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 460 270" focusable="false">
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8e8df"/></pattern></defs>
-          <rect width="460" height="270" fill="url(#grid)"/>
-          <path d="M0 151H48L71 140L92 160L121 150L145 150L169 108L191 202L222 58L251 181L276 126L298 153H460" fill="none" stroke="#17634c" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="222" cy="58" r="6" fill="#eab45a"/><circle cx="276" cy="126" r="5" fill="#17634c"/>
-        </svg>
+      <div class="photo-corner">
+        <figure class="portrait">
+          <img src="./assets/life-1.jpg" alt="滕昕洋在小熊猫雕像旁留影" fetchpriority="high" width="1080" height="1620">
+        </figure>
+        <div class="photo-strip" aria-label="生活照片">
+          <a href="./assets/life-2.jpg" aria-label="查看瀑布合影大图"><img src="./assets/life-2.jpg" alt="瀑布前的合影" loading="lazy"></a>
+          <a href="./assets/life-3.jpg" aria-label="查看花束照片大图"><img src="./assets/life-3.jpg" alt="手捧蓝色花束" loading="lazy"></a>
+          <a href="./assets/life-4.jpg" aria-label="查看竹影照片大图"><img src="./assets/life-4.jpg" alt="坐在竹影里" loading="lazy"></a>
+        </div>
       </div>
     </section>
     <section id="projects">
-      <h2>项目作品</h2>
-      <div class="projects">
-        <article class="card featured">
+      <h2>项目与个人贡献 <span class="section-en" lang="en">Selected work</span></h2>
+      <nav class="project-index" aria-label="选择项目">
+        <a href="#mindsoul">MindSoul</a><a href="#evoskin">EvoSkin</a><a href="#bioagent">BioAgent</a><a href="#open-tools">开源工具</a>
+      </nav>
+      <div class="projects" id="project-gallery">
+        <article class="card featured" id="mindsoul">
           <p class="eyebrow">脑机接口 · 团队项目</p>
           <h3>MindSoul / 脑云矩阵</h3>
           <p>脑电文字解码、图像重建及遥控器意图识别。</p>
           <h4>我负责的部分</h4>
-          <ul><li>用 ZuCo 样本验证 GLIM 文本解码推理，参与接口和网页端联调。</li><li>用 THINGS-EEG2 训练 ATMS 脑电编码器，接入扩散生成流程，封装图像推理接口并联调结果展示。</li><li>参与遥控器场景的意图识别开发。</li></ul>
-          <a class="text-link" href="https://mindsoul.cn/">访问 MindSoul 官网 ↗</a>
+          <ul><li>用公开脑电样本验证文字解码，参与推理接口和网页联调。</li><li>训练脑电编码器并接入扩散模型，联调图像重建的结果展示。</li><li>参与遥控器场景的意图识别开发。</li></ul>
+          <p class="muted">团队与医院合作采集静息和观看图片时的脑电，用于图像识别模型迭代。</p>
+          <a class="text-link" href="https://mindsoul.cn/">访问 MindSoul 官网</a>
         </article>
-        <article class="card featured">
+        <article class="card featured" id="evoskin">
           <p class="eyebrow">AI 皮肤分析 · 团队项目</p>
           <h3>EvoSkin</h3>
-          <p>围绕皮肤状态分析、日常护理记录与建议的应用。</p>
+          <p>在面部照片上标注需要关注的皮肤区域，并结合护理记录展示建议。</p>
           <h4>我负责的部分</h4>
           <ul><li>参与面部分区分析及区域指标的前后端接入，处理新旧报告的数据兼容。</li><li>参与报告和护理记录驱动的建议展示，并排查部署后的接口问题。</li></ul>
-          <p class="muted">项目链接待更新</p>
+          <a class="text-link" href="https://evoskin.zzfamily.club/">体验 EvoSkin</a>
         </article>
-        <article class="card">
+        <article class="card" id="bioagent">
           <p class="eyebrow">科研软件 · 个人项目</p>
           <h3>BioAgent</h3>
           <p>用自然语言发起生信分析，确认分析计划后执行并生成报告。</p>
           <h4>我负责的部分</h4>
-          <p>负责产品流程、工具封装与 Web 原型，把分析计划、用户确认、固定分析方法调用和结果校验串联起来。</p>
-          <a class="text-link" href="https://github.com/XinyangTeng/amplicon-analysis-agent">查看项目仓库 ↗</a>
+          <p>设计从分析计划、用户确认到结果校验的产品流程，接入 72 种分析方法。用模拟数据和真实科研数据验证流程，将关键数值与人工运行结果核对。</p>
+          <a class="text-link" href="https://bioagent.txyandsby.cn/">体验 BioAgent</a>
+          <a class="text-link" href="https://github.com/XinyangTeng/amplicon-analysis-agent">查看 BioAgent 源码</a>
         </article>
-        <article class="card">
+        <article class="card" id="open-tools">
           <p class="eyebrow">开源科研工具 · 协作项目</p>
           <h3>EasyStat / EasyMultiOmics</h3>
+          <p>为科研人员简化统计分析和多组学数据处理。</p>
           <h4>我负责的部分</h4>
           <p>在既有 EasyStat 工具上扩展统计方法、优化输出并处理使用反馈。协作开发 EasyMultiOmics 的安装与输出流程，参与教程发布和用户支持。</p>
-          <a class="text-link" href="https://github.com/taowenmicro/EasyMultiOmics">查看 EasyMultiOmics 仓库 ↗</a>
+          <a class="text-link" href="https://github.com/taowenmicro/EasyMultiOmics">查看 EasyMultiOmics 源码</a>
         </article>
+      </div>
+      <div class="gallery-controls" hidden>
+        <button type="button" data-step="-1" aria-controls="project-gallery">上一个</button>
+        <span class="gallery-status" aria-live="polite"></span>
+        <button type="button" data-step="1" aria-controls="project-gallery">下一个</button>
       </div>
     </section>
     <section id="experience">
-      <h2>实习与项目经历</h2>
+      <h2>实习经历 <span class="section-en" lang="en">Experience</span></h2>
       <div class="rows">
+        <article><div><h3>北京君维秉新生物科技有限公司</h3><p class="muted">生物信息学数据分析工程师实习生 · 2026.02–2026.09</p></div><p>独立完成 <strong>10 个多组学分析项目</strong>。从原始测序数据出发开展物种分类注释，结合基因组、转录组和代谢组数据，比较不同处理下微生物群落组成及相关代谢物的变化，形成分析报告。</p></article>
         <article><div><h3>灵犀云医学科技</h3><p class="muted">算法工程师实习生 · 2026.06–2026.08</p></div><p>参与脑电癫痫检测和情绪识别模块，完成数据预处理、模型评估、推理接口封装与 Web Demo 联调。</p></article>
-        <article><div><h3>脑云矩阵团队</h3><p class="muted">脑机接口算法开发</p></div><p>参与文字解码、图像重建与遥控器意图识别。<br><a class="text-link" href="#projects">查看作品与个人贡献 ↑</a></p></article>
-        <article><div><h3>落液生根</h3><p class="muted">产业命题项目 · 团队负责人</p></div><p>组织企业现场调研，协调团队、企业和校内资源，统筹商业计划书及路演材料，推动签署校企合作框架协议。项目获产业命题赛道国家级银奖、江苏省一等奖。</p></article>
+        <article><div><h3>脑云矩阵团队（MindSoul）</h3><p class="muted">脑机接口算法开发</p></div><p>参与脑电文字解码、图像重建和遥控器意图识别。<br><a class="text-link" href="#mindsoul">查看 MindSoul 项目</a></p></article>
+        <article><div><h3>江苏国信协联能源有限公司</h3><p class="muted">中国国际互联网+创新创业大赛 · 企业命题项目负责人</p></div><p>组织企业现场调研，协调团队、企业和校内资源，统筹商业计划书及路演材料，推动签署校企合作框架协议。项目获产业命题赛道国家级银奖、江苏省一等奖。<br><a class="text-link" href="https://youth.njau.edu.cn/info/1233/10590.htm">查看南农青年赛事报道</a></p></article>
+      </div>
+    </section>
+    <section id="publications">
+      <h2>发表论文 <span class="section-en" lang="en">Publications</span></h2>
+      <div class="publication-list">
+        <article>
+          <a href="./assets/nature.jpg"><img src="./assets/nature.jpg" alt="查看 Nature Communications 论文首页截图" loading="lazy"></a>
+          <div><h3><a href="https://www.nature.com/articles/s41467-026-68606-x">Enhancing soil citrulline degrading function to mitigate soil-borne Fusarium wilt</a></h3>
+          <p>Nature Communications · 2026 · 菌种筛选、菌种库构建与数据分析</p></div>
+        </article>
+        <article>
+          <a href="./assets/imeta.jpg"><img src="./assets/imeta.jpg" alt="查看 iMeta 论文首页截图" loading="lazy"></a>
+          <div><h3><a href="https://doi.org/10.1002/imt2.70041">ggClusterNet 2: An R package for microbial co-occurrence networks and associated indicator correlation patterns</a></h3>
+          <p>iMeta · 2025 · 工具验证与论文初稿撰写</p></div>
+        </article>
       </div>
     </section>
     <section id="education">
-      <h2>教育背景</h2>
+      <h2>教育背景 <span class="section-en" lang="en">Education</span></h2>
       <div class="rows">
-        <article><div><h3>南京农业大学</h3><p class="muted">研究生 · 2025.09 入学</p></div><p>农业资源与环境，方向为 AI for Science 与科研软件开发。</p></article>
-        <article><div><h3>南京农业大学</h3><p class="muted">农学学士 · 2021–2025</p></div><p>金善宝植物科学实验班，专业排名 13/131，CET-6。</p></article>
+        <article><div><h3>南京农业大学</h3><p class="muted">直博在读 · 2025.09 入学</p></div><p>农业资源与环境，方向为 AI for Science 与科研软件开发。</p></article>
+        <article><div><h3>南京农业大学</h3><p class="muted">农学学士 · 2021–2025</p></div><p>金善宝植物科学实验班，专业排名前 10%。</p></article>
       </div>
     </section>
   </main>
-  <footer class="shell footer"><span>滕昕洋 · 个人作品集</span><a href="https://github.com/XinyangTeng">GitHub ↗</a></footer>
+  <footer class="shell footer"><span>滕昕洋 · 个人作品集</span><a href="https://github.com/XinyangTeng">GitHub</a></footer>
 </body>
 </html>
