@@ -140,9 +140,10 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
       entry.target.classList.remove('reveal-pending');
       observer.unobserve(entry.target);
     });
-  }, {threshold:.12});
-  for (const section of document.querySelectorAll('#projects, #experience, #education')) {
-    if (section.getBoundingClientRect().top > innerHeight) section.classList.add('reveal-pending');
+  }, {rootMargin:'0px 0px -72px 0px'});
+  for (const section of document.querySelectorAll('#project-gallery, #experience .rows, #publications .publication-list, #education .rows')) {
+    if (section.getBoundingClientRect().top < innerHeight - 72) continue;
+    section.classList.add('scroll-reveal', 'reveal-pending');
     observer.observe(section);
   }
 }
