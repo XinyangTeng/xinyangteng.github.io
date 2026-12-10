@@ -180,7 +180,7 @@ body::before {
 .gallery-controls button:disabled { opacity:.45; cursor:default; }
 .gallery-status { color:var(--muted); font-variant-numeric:tabular-nums; }
 .scroll-reveal { transition:opacity .65s ease,transform .65s ease; }
-.scroll-reveal.reveal-pending { opacity:.12; transform:translateY(15px); }
+.scroll-reveal.reveal-pending { opacity:.12; transform:translateY(15px); transition:none; }
 .scroll-reveal:focus-within { opacity:1; transform:none; }
 @media(max-width:650px) {
   .project-art { inset:0 0 0 28%; opacity:.28; }

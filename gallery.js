@@ -133,17 +133,32 @@ const initial = cards.findIndex(card => '#' + card.id === location.hash);
 if (initial !== -1) goTo(initial, 'instant');
 updateSelection();
 
-if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.remove('reveal-pending');
-      observer.unobserve(entry.target);
-    });
-  }, {rootMargin:'0px 0px -72px 0px'});
-  for (const section of document.querySelectorAll('#project-gallery, #experience .rows, #publications .publication-list, #education .rows')) {
-    if (section.getBoundingClientRect().top < innerHeight - 72) continue;
-    section.classList.add('scroll-reveal', 'reveal-pending');
-    observer.observe(section);
+if (!reducedMotion.matches) {
+  const targets = [...document.querySelectorAll('#project-gallery, #experience article, #publications article, #education article')];
+  let revealFrame = 0;
+  function updateReveal() {
+    revealFrame = 0;
+    const viewportHeight = window.innerHeight;
+    for (const target of targets) {
+      const {top, bottom} = target.getBoundingClientRect();
+      const visibleHeight = Math.min(bottom, viewportHeight) - Math.max(top, 0);
+      if (visibleHeight <= 0) target.classList.add('reveal-pending');
+      else if (visibleHeight >= Math.min(75, (bottom - top) * .3)) {
+        target.classList.remove('reveal-pending');
+      }
+    }
   }
+  function scheduleReveal() {
+    if (!revealFrame) revealFrame = requestAnimationFrame(updateReveal);
+  }
+  targets.forEach(target => {
+    target.classList.add('scroll-reveal');
+    const {top, bottom} = target.getBoundingClientRect();
+    if (Math.min(bottom, innerHeight) - Math.max(top, 0) < Math.min(75, (bottom - top) * .3)) {
+      target.classList.add('reveal-pending');
+    }
+  });
+  window.addEventListener('scroll', scheduleReveal, {passive:true});
+  window.addEventListener('resize', scheduleReveal);
+  scheduleReveal();
 }
